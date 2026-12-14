@@ -4,12 +4,13 @@ import httpx
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
 
 from . import admin, auth, billing, dictation, notes, personal
 from .config import settings
 from .db import engine
-from .providers import Pipeline
 from .metrics import scrape_metrics, timed_request
+from .providers import Pipeline
 
 
 @asynccontextmanager
@@ -65,6 +66,6 @@ def ready():
     try:
         with engine.connect() as connection:
             connection.execute(text("SELECT 1 FROM users LIMIT 1"))
-    except Exception:
+    except SQLAlchemyError:
         return JSONResponse({"status": "database unavailable"}, status_code=503)
     return {"status": "ok"}

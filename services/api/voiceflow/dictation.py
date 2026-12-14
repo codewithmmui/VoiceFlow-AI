@@ -7,13 +7,13 @@ from fastapi import APIRouter, File, Form, HTTPException, Query, Request, Upload
 from sqlalchemy import func, select, update
 from starlette.concurrency import run_in_threadpool
 
-from .auth import Actor, DB
+from .auth import DB, Actor
 from .billing import allowance
 from .config import settings
 from .formatting import MODES, Formatted, apply_dictionary, expand_snippet, word_count
 from .media import MediaError, normalize
-from .notes import manual_ai_ready, reserve_model_call
 from .models import Dictionary, Preference, Snippet, Transcript, Usage, User, now
+from .notes import manual_ai_ready, reserve_model_call
 from .personal import find_owned, term_query
 from .providers import LANGUAGES, Pipeline, ProviderError
 from .schema import FormatRequest, HistoryEdit, Intensity, Result, Style, UsageResponse

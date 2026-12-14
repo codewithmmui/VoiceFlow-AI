@@ -6,10 +6,10 @@ from typing import Annotated
 from argon2 import PasswordHasher
 from argon2.exceptions import VerificationError
 from fastapi import APIRouter, Cookie, Depends, Header, HTTPException, Response
+from pydantic import BaseModel, StringConstraints
 from sqlalchemy import delete, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session as Database
-from pydantic import BaseModel, StringConstraints
 
 from .config import settings
 from .db import database
@@ -52,7 +52,7 @@ def tokens(session: Session) -> NativeTokens:
 
 def issue(session: Session, response: Response) -> None:
     issued = tokens(session)
-    cookie = dict(httponly=True, secure=settings().cookie_secure, samesite="lax")
+    cookie = {"httponly": True, "secure": settings().cookie_secure, "samesite": "lax"}
     response.set_cookie(
         ACCESS_COOKIE, issued.access_token, max_age=int(ACCESS_AGE.total_seconds()), path="/api/v1", **cookie
     )

@@ -57,8 +57,8 @@ def test_m4a_decoder_handles_seekable_input():
 
     if not shutil.which("ffmpeg"):
         pytest.skip("ffmpeg is required")
-    from tempfile import TemporaryDirectory
     from pathlib import Path
+    from tempfile import TemporaryDirectory
 
     with TemporaryDirectory() as directory:
         path = Path(directory, "tone.m4a")

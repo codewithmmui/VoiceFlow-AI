@@ -7,7 +7,7 @@ from pydantic import BaseModel, ConfigDict, StringConstraints
 from sqlalchemy import func, select, update
 from starlette.concurrency import run_in_threadpool
 
-from .auth import Actor, DB
+from .auth import DB, Actor
 from .config import settings
 from .models import ModelCall, User, VoiceNote, now
 from .personal import find_owned, term_query

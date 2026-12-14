@@ -3,7 +3,7 @@ from datetime import timedelta
 from fastapi import APIRouter, HTTPException
 from sqlalchemy import func, select
 
-from .auth import Actor, DB
+from .auth import DB, Actor
 from .config import settings
 from .models import AuditLog, Subscription, Usage, User, now
 

@@ -1,6 +1,6 @@
 import json
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime, timezone
 from typing import Literal
 from urllib.parse import urlparse
 
@@ -11,7 +11,7 @@ from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
 from starlette.concurrency import run_in_threadpool
 
-from .auth import Actor, DB
+from .auth import DB, Actor
 from .config import settings
 from .models import PaymentEvent, Subscription, User, now
 from .payment_signature import valid_stripe_signature
@@ -56,7 +56,7 @@ def sandbox_ready() -> bool:
 def eligible(row: Subscription | None) -> bool:
     if not row or row.state not in {"active", "trialing"} or row.price_id not in prices().values():
         return False
-    return bool(row.period_end and row.period_end.replace(tzinfo=timezone.utc) > now())
+    return bool(row.period_end and row.period_end.replace(tzinfo=UTC) > now())
 
 
 def allowance(db, user_id) -> int:
@@ -217,7 +217,7 @@ def apply_event(db, event_id: str, kind: str, customer: str, provider_session: s
             choices.append((state in {"active", "trialing"}, end, state, price_id))
     if choices:
         _, end, row.state, row.price_id = max(choices)
-        row.period_end = datetime.fromtimestamp(end, timezone.utc)
+        row.period_end = datetime.fromtimestamp(end, UTC)
     else:
         row.state, row.price_id, row.period_end = "free", None, None
     if kind == "checkout.session.expired" and row.checkout_id == provider_session:
