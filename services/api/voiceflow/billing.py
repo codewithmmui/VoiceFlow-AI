@@ -1,6 +1,6 @@
 import json
 import re
-from datetime import UTC, datetime, timezone
+from datetime import UTC, datetime
 from typing import Literal
 from urllib.parse import urlparse
 
