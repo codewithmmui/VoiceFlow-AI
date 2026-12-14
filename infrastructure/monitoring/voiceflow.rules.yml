@@ -1,0 +1,22 @@
+groups:
+  - name: voiceflow
+    rules:
+      - alert: VoiceFlowAPIUnavailable
+        expr: up{job="voiceflow-api"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: The VoiceFlow API metrics endpoint is unreachable.
+      - alert: VoiceFlowDictationFailures
+        expr: |
+          (
+            sum(rate(voiceflow_http_requests_total{route="/api/v1/dictation/upload", status=~"5.."}[5m]))
+            /
+            sum(rate(voiceflow_http_requests_total{route="/api/v1/dictation/upload"}[5m]))
+          ) > 0.10
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: More than 10 percent of recent dictation uploads returned server errors.

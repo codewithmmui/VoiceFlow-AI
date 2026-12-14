@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "VoiceFlow AI",
+    "slug": "voiceflow-ai",
+    "version": "0.1.0",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "ai.voiceflow.mobile",
+      "supportsTablet": true,
+      "entitlements": { "com.apple.security.application-groups": ["group.ai.voiceflow.mobile"] }
+    },
+    "android": { "package": "ai.voiceflow.mobile" },
+    "plugins": [
+      ["expo-audio", {
+        "microphonePermission": "Allow VoiceFlow to record a voice message when you start dictation.",
+        "enableBackgroundRecording": false
+      }],
+      "expo-secure-store"
+    ]
+  }
+}

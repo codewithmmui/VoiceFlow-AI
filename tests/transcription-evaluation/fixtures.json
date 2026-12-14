@@ -1,0 +1,16 @@
+[
+  {"id":"indian-english","language":"en","voice":"en-in","spoken":"Please send Mira the revised invoice for five hundred rupees on Thursday.","reference":"Please send Mira the revised invoice for five hundred rupees on Thursday.","terms":["Mira","Thursday"]},
+  {"id":"american-english","language":"en","voice":"en-us","spoken":"Noah will review the document on Tuesday, after lunch.","reference":"Noah will review the document on Tuesday, after lunch.","terms":["Noah","Tuesday"]},
+  {"id":"british-english","language":"en","voice":"en-gb","spoken":"Add the colour sample to the folder and remind Grace on Monday.","reference":"Add the colour sample to the folder and remind Grace on Monday.","terms":["Grace","Monday"]},
+  {"id":"hindi","language":"hi","voice":"hi","spoken":"नीरा को सोमवार सुबह नौ बजे फ़ोन करना है।","reference":"नीरा को सोमवार सुबह नौ बजे फ़ोन करना है।","terms":["नीरा","सोमवार"]},
+  {"id":"hinglish","language":"hi","voice":"hi","spoken":"आज की meeting में API की release date तय करेंगे।","reference":"आज की meeting में API की release date तय करेंगे।","terms":["API"]},
+  {"id":"telugu","language":"te","voice":"te","spoken":"రవి సోమవారం ఉదయం సమావేశానికి వస్తారు.","reference":"రవి సోమవారం ఉదయం సమావేశానికి వస్తారు.","terms":["రవి","సోమవారం"]},
+  {"id":"urdu","language":"ur","voice":"ur","spoken":"عائشہ کو جمعرات کی میٹنگ کے بارے میں بتائیں۔","reference":"عائشہ کو جمعرات کی میٹنگ کے بارے میں بتائیں۔","terms":["عائشہ","جمعرات"]},
+  {"id":"technical","language":"en","voice":"en-us","spoken":"Use Kubernetes to deploy the FastAPI service to the staging namespace.","reference":"Use Kubernetes to deploy the FastAPI service to the staging namespace.","terms":["Kubernetes","FastAPI"]},
+  {"id":"background-noise","language":"en","voice":"en-us","effect":"noise","spoken":"Set aside 45 minutes to review the draft with Priya.","reference":"Set aside 45 minutes to review the draft with Priya.","terms":["Priya"],"numbers":["45"]},
+  {"id":"quiet","language":"en","voice":"en-us","effect":"quiet","spoken":"Leave a message for Sam at nine in the morning.","reference":"Leave a message for Sam at nine in the morning.","terms":["Sam"]},
+  {"id":"fast","language":"en","voice":"en-us","rate":215,"spoken":"Send the agenda, check the projector, and ask Clara to book the room.","reference":"Send the agenda, check the projector, and ask Clara to book the room.","terms":["Clara"]},
+  {"id":"slow","language":"en","voice":"en-us","rate":115,"spoken":"Send the appointment reminder for Friday to Alex.","reference":"Send the appointment reminder for Friday to Alex.","terms":["Friday","Alex"]},
+  {"id":"self-correction","language":"en","voice":"en-us","spoken":"Please book the workshop for Tuesday, sorry, Thursday.","reference":"Please book the workshop for Tuesday, sorry, Thursday.","formatted_reference":"Please book the workshop for Thursday.","terms":["Thursday"]},
+  {"id":"numbers","language":"en","voice":"en-us","spoken":"The total is 499 rupees and the budget is 799 rupees.","reference":"The total is 499 rupees and the budget is 799 rupees.","numbers":["499","799"]}
+]

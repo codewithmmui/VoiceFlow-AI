@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "VoiceFlow AI Companion",
+  "version": "0.1.0",
+  "description": "Open the VoiceFlow studio and insert reviewed text into a focused browser field.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "action": { "default_popup": "popup.html", "default_title": "VoiceFlow AI" },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+V", "mac": "MacCtrl+Shift+V" },
+      "description": "Open VoiceFlow AI"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "identifier": "launcher",
+  "description": "The bundled launcher can open an isolated workspace window.",
+  "windows": ["main"],
+  "permissions": ["allow-open-workspace"]
+}

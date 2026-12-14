@@ -1,0 +1,90 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: voiceflow
+      POSTGRES_DB: voiceflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U voiceflow -d voiceflow"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+
+  api:
+    build: ./services/api
+    environment:
+      DATABASE_URL: postgresql+psycopg://voiceflow:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db/voiceflow
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3000}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      SPEECH_PROVIDER: ${SPEECH_PROVIDER:-disabled}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_LANGUAGE_FIELD: ${OPENAI_LANGUAGE_FIELD:-languages}
+      OPENAI_TRANSCRIPTION_MODEL: ${OPENAI_TRANSCRIPTION_MODEL:-gpt-transcribe}
+      OPENAI_FORMAT_MODEL: ${OPENAI_FORMAT_MODEL:-}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      STRIPE_PRICE_MONTHLY: ${STRIPE_PRICE_MONTHLY:-}
+      STRIPE_PRICE_ANNUAL: ${STRIPE_PRICE_ANNUAL:-}
+      STRIPE_PRO_DAILY_AUDIO_SECONDS: ${STRIPE_PRO_DAILY_AUDIO_SECONDS:-7200}
+      MAXIMUM_DAILY_AUDIO_SECONDS: ${MAXIMUM_DAILY_AUDIO_SECONDS:-1800}
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["/bin/sh", "-ec", "alembic upgrade head && exec uvicorn voiceflow.main:app --host 0.0.0.0 --port 8000 --no-server-header --no-access-log --limit-concurrency 64"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./apps/web
+      args:
+        NEXT_PUBLIC_BRAND_NAME: ${NEXT_PUBLIC_BRAND_NAME:-VoiceFlow AI}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.28-alpine
+    ports:
+      - "127.0.0.1:3000:80"
+    volumes:
+      - ./infrastructure/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      web:
+        condition: service_started
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  prometheus:
+    profiles: ["monitoring"]
+    image: prom/prometheus:v3.5.1
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./infrastructure/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./infrastructure/monitoring/voiceflow.rules.yml:/etc/prometheus/voiceflow.rules.yml:ro
+      - metrics:/prometheus
+    restart: unless-stopped
+
+  grafana:
+    profiles: ["monitoring"]
+    image: grafana/grafana:12.4.0
+    ports:
+      - "127.0.0.1:3001:3000"
+    volumes:
+      - ./infrastructure/monitoring/grafana-datasource.yml:/etc/grafana/provisioning/datasources/voiceflow.yml:ro
+      - dashboards:/var/lib/grafana
+    restart: unless-stopped
+
+volumes:
+  database:
+  metrics:
+  dashboards:
